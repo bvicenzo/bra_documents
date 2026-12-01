@@ -22,7 +22,7 @@ module BraDocuments
             raise ArgumentError, "#{number_description} number must be a number with #{number_size} digits."
           end
 
-          given_value.split('')
+          given_value.chars
         end
       end
 

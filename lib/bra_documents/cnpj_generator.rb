@@ -75,7 +75,7 @@ module BraDocuments
       private
 
       def number_with(size)
-        size.times.map { ALPHANUM_UPPER.sample }
+        Array.new(size) { ALPHANUM_UPPER.sample }
       end
 
       def verification_digit_multiplicators_for(numbers)

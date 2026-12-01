@@ -52,7 +52,7 @@ module BraDocuments
       private
 
       def number_with(size)
-        size.times.map { rand(10) }
+        Array.new(size) { rand(10) }
       end
 
       def verification_digit_multiplicators_for(numbers)
