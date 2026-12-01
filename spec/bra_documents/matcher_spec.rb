@@ -58,7 +58,7 @@ RSpec.describe BraDocuments::Matcher do
               end
 
               context 'but all its digits are the same' do
-                it 'does not match', pending: 'formatted CPF pattern ignores repeated digits (bvicenzo/bra_documents#36)' do
+                it 'does not match', pending: 'repeated digits are accepted (bvicenzo/bra_documents#36)' do
                   expect(described_class.match?('111.111.111-11', kind: :cpf, mode: :formatted)).to be(false)
                 end
               end
