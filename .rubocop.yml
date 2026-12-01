@@ -1,0 +1,6 @@
+inherit_gem:
+  rubocop-vicenzo: config/style.yml
+
+plugins:
+  - rubocop-performance
+  - rubocop-rake
