@@ -1,6 +1,6 @@
 # BraDocuments
 
-[![Build Status](https://travis-ci.com/bvicenzo/bra_documents.svg?branch=master)](https://travis-ci.com/bvicenzo/bra_documents)
+[![Ruby](https://github.com/bvicenzo/bra_documents/actions/workflows/main.yml/badge.svg)](https://github.com/bvicenzo/bra_documents/actions/workflows/main.yml)
 
 This gem make us able to generate Brazilian documents, such as CPF and CNPJ.
 We can generate a tottaly random number, or pass the number and the gem completes with the verification digits.
