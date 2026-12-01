@@ -3,9 +3,17 @@ updates:
 - package-ecosystem: bundler
   directory: "/"
   schedule:
-    interval: daily
-    time: "09:00"
+    interval: weekly
   open-pull-requests-limit: 10
+  # Version updates only cover the gems declared in the gemspec by default, so
+  # indirect ones (rspec-core, diff-lcs, json...) never moved. Track them all,
+  # grouped into a single weekly pull request.
+  allow:
+    - dependency-type: all
+  groups:
+    gems:
+      patterns:
+        - "*"
   # Conventional Commits: `chore:` keeps dependency bumps out of the released
   # CHANGELOG, which release-please builds from feat:/fix: commits.
   commit-message:
