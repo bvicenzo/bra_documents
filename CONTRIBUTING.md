@@ -6,7 +6,7 @@ Run `bin/setup` once after cloning. It installs dependencies and points
 `core.hooksPath` at `.githooks/`, enabling a `commit-msg` hook that enforces
 Conventional Commits locally.
 
-Run the test suite with the default task — the same one CI runs:
+Run the test suite and the linter with the default task — the same one CI runs:
 
 ```bash
 bundle exec rake

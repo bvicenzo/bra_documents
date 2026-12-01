@@ -41,7 +41,7 @@ module BraDocuments
       #   # => true
       def valid_verification_digit?(document:)
         raw_document = Formatter.raw(document)
-        return false if !Matcher.match?(raw_document, kind: :cpf, mode: :raw)
+        return false unless Matcher.match?(raw_document, kind: :cpf, mode: :raw)
 
         person_number = raw_document.slice(0..(PERSON_NUMBER_SIZE - 1))
         verified_digit = raw_document.slice(PERSON_NUMBER_SIZE..(raw_document.size - 1))
@@ -52,7 +52,7 @@ module BraDocuments
       private
 
       def number_with(size)
-        size.times.map { rand(10) }
+        Array.new(size) { rand(10) }
       end
 
       def verification_digit_multiplicators_for(numbers)

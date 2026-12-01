@@ -17,7 +17,7 @@
 - [ ] The **PR title** is a valid Conventional Commit (`type: short description`).
       This PR is squash-merged, so the title is the commit release-please reads
       to decide the next version and to write the `CHANGELOG.md`.
-- [ ] `bundle exec rake` passes locally.
+- [ ] `bundle exec rake` passes locally (specs + RuboCop).
 - [ ] New behaviour ships with specs.
 - [ ] The `CHANGELOG.md` and the version were **not** edited by hand;
       release-please owns them.

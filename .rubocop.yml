@@ -1,0 +1,20 @@
+inherit_gem:
+  rubocop-vicenzo: config/style.yml
+
+plugins:
+  - rubocop-performance
+  - rubocop-rake
+
+# Permanent exclusion: BraDocuments::Matcher exposes a class-level `match?(document, kind:, mode:)`.
+# RSpec/PredicateMatcher turns `expect(described_class.match?(...)).to be(true)` into `be_match(...)`,
+# which RSpec/RedundantPredicateMatcher then rewrites to `match(...)` — RSpec's built-in pattern
+# matcher, a different behaviour that breaks these specs. The explicit boolean assertion is correct here.
+RSpec/PredicateMatcher:
+  Exclude:
+    - 'spec/bra_documents/matcher_spec.rb'
+
+# Permanent exclusion: the custom matchers are defined with `RSpec::Matchers.define`, so their specs describe
+# RSpec::Matchers, while the files mirror where the matchers live in lib/ (bra_documents/testing/rspec/matchers).
+RSpec/SpecFilePathFormat:
+  Exclude:
+    - 'spec/bra_documents/testing/rspec/matchers/*_spec.rb'

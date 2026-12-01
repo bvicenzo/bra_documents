@@ -15,14 +15,14 @@ module BraDocuments
 
       def number_for(number_description, number_size, given_value, kind:)
         given_value = Formatter.raw(given_value.to_s, kind:)
-        if !given_value.to_s.empty?
+        if given_value.to_s.empty?
+          number_with(number_size)
+        else
           unless given_value.size == number_size
             raise ArgumentError, "#{number_description} number must be a number with #{number_size} digits."
           end
 
-          given_value.split('')
-        else
-          number_with(number_size)
+          given_value.chars
         end
       end
 

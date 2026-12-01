@@ -46,7 +46,7 @@ module BraDocuments
 
         full_number = complete!(numbers)
 
-        formatted ?  Formatter.format(full_number, as: :cnpj) : full_number
+        formatted ? Formatter.format(full_number, as: :cnpj) : full_number
       end
 
       # Returns if a CPF has a valid verification digit.
@@ -61,7 +61,7 @@ module BraDocuments
       #   # => true
       def valid_verification_digit?(document:)
         raw_document = Formatter.raw(document, kind: :cnpj)
-        return false if !Matcher.match?(raw_document, kind: :cnpj, mode: :raw)
+        return false unless Matcher.match?(raw_document, kind: :cnpj, mode: :raw)
 
         company_number = raw_document.slice(0..(COMPANY_NUMBER_SIZE - 1))
         matrix_subsidiary_number = raw_document
@@ -75,7 +75,7 @@ module BraDocuments
       private
 
       def number_with(size)
-        size.times.map { ALPHANUM_UPPER.sample }
+        Array.new(size) { ALPHANUM_UPPER.sample }
       end
 
       def verification_digit_multiplicators_for(numbers)

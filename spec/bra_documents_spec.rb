@@ -1,7 +1,9 @@
 # frozen_string_literal: true
 
 RSpec.describe BraDocuments do
-  it "has a version number" do
-    expect(BraDocuments::VERSION).not_to be nil
+  describe '::VERSION' do
+    it 'is a semantic version' do
+      expect(BraDocuments::VERSION).to match(/\A\d+\.\d+\.\d+\z/)
+    end
   end
 end
