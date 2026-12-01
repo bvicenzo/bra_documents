@@ -9,7 +9,7 @@ RSpec.describe 'CPF Matcher' do
         cpf_example = '123.4566.987-12'
         expect { expect(cpf_example).to a_formatted_cpf }
           .to fail_with(
-            "Was expected `#{cpf_example.inspect}` to be a Brazilian CPF document number but it isn't.\n"\
+            "Was expected `#{cpf_example.inspect}` to be a Brazilian CPF document number but it isn't.\n" \
             "A CPF has the following format 999.999.999-99 where X are numbers from 0 to 9.\n"
           )
       end
@@ -28,7 +28,7 @@ RSpec.describe 'CPF Matcher' do
         cpf_example = '123.4566.987-12'
         expect { expect(cpf_example).to be_a_formatted_cpf }
           .to fail_with(
-            "Was expected `#{cpf_example.inspect}` to be a Brazilian CPF document number but it isn't.\n"\
+            "Was expected `#{cpf_example.inspect}` to be a Brazilian CPF document number but it isn't.\n" \
             "A CPF has the following format 999.999.999-99 where X are numbers from 0 to 9.\n"
           )
       end
@@ -47,7 +47,7 @@ RSpec.describe 'CPF Matcher' do
         cpf_example = '123456698712'
         expect { expect(cpf_example).to a_raw_cpf }
           .to fail_with(
-            "Was expected `#{cpf_example.inspect}` to be a raw Brazilian CPF document number but it isn't.\n"\
+            "Was expected `#{cpf_example.inspect}` to be a raw Brazilian CPF document number but it isn't.\n" \
             "A raw CPF has the following format XXXXXXXXXXX where X are numbers from 0 to 9.\n"
           )
       end
@@ -66,7 +66,7 @@ RSpec.describe 'CPF Matcher' do
         cpf_example = '123456698712'
         expect { expect(cpf_example).to be_a_raw_cpf }
           .to fail_with(
-            "Was expected `#{cpf_example.inspect}` to be a raw Brazilian CPF document number but it isn't.\n"\
+            "Was expected `#{cpf_example.inspect}` to be a raw Brazilian CPF document number but it isn't.\n" \
             "A raw CPF has the following format XXXXXXXXXXX where X are numbers from 0 to 9.\n"
           )
       end

@@ -5,27 +5,26 @@ module BraDocuments
     FORMATS = {
       cpf: {
         raw: /\A(?!([0-9])\1{10})\d{11}\z/,
-        formatted: /\A(?!([0-9])(?:[.\-]?\1){10}[.\-]?\d{2})(\d{3}\.){2}\d{3}-\d{2}\z/
+        formatted: /\A(?!([0-9])(?:[.-]?\1){10}[.-]?\d{2})(\d{3}\.){2}\d{3}-\d{2}\z/
       },
       cnpj: {
         raw: /\A(?!([A-Z0-9])\1{11}\d{2})[A-Z0-9]{12}\d{2}\z/i,
-        formatted: /
+        formatted: %r{
           \A
           (?! # disallow all characters being the same
             ([A-Z0-9])
-            (?: [.\-\/]? \1 ){11}
-            [.\-\/]? \d{2}
+            (?: [.\-/]? \1 ){11}
+            [.\-/]? \d{2}
           )
           [A-Z0-9]{2} \.
           [A-Z0-9]{3} \.
-          [A-Z0-9]{3} \/
+          [A-Z0-9]{3} /
           [A-Z0-9]{4} -
           \d{2}
           \z
-        /ix
+        }ix
       }
     }.freeze
-
 
     class << self
       # Macthes with Brazilian CPF and CNPJ documents.
@@ -63,11 +62,17 @@ module BraDocuments
         raise ArgumentError, "\"#{number.inspect}\" must be a String." unless number.is_a?(String)
 
         unless known_format?(kind)
-          raise ArgumentError, "Unknown document kind \"#{kind.inspect}\". Known documents: #{known_formats.join(', ')}."
+          raise(
+            ArgumentError,
+            "Unknown document kind \"#{kind.inspect}\". Known documents: #{known_formats.join(', ')}."
+          )
         end
 
         unless known_mode?(mode)
-          raise ArgumentError, "Unknown document format mode \"#{mode.inspect}\". Known modes: #{known_modes.join(', ')}."
+          raise(
+            ArgumentError,
+            "Unknown document format mode \"#{mode.inspect}\". Known modes: #{known_modes.join(', ')}."
+          )
         end
 
         formats_to_match(kind, mode).any? { |format| format.match?(number) }

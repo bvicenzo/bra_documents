@@ -70,10 +70,10 @@ RSpec.describe BraDocuments::CNPJGenerator do
 
     context 'when company inscrition number is sent' do
       context 'but it is not a number with 8 aplhanumeric' do
-          it 'raises argument error' do
-            expect { described_class.generate(matrix_subsidiary_number: '!OO1') }
-              .to raise_error(ArgumentError, 'Matrix or subsidiary number must be a number with 4 digits.')
-          end
+        it 'raises argument error' do
+          expect { described_class.generate(matrix_subsidiary_number: '!OO1') }
+            .to raise_error(ArgumentError, 'Matrix or subsidiary number must be a number with 4 digits.')
+        end
       end
 
       context 'and it has the right size' do

@@ -9,7 +9,7 @@ RSpec.describe 'CNPJ Matcher' do
         cnpj_example = 'B4.710.049\4091-45'
         expect { expect(cnpj_example).to a_formatted_cnpj }
           .to fail_with(
-            "Was expected `#{cnpj_example.inspect}` to be a Brazilian CNPJ document number but it isn't.\n"\
+            "Was expected `#{cnpj_example.inspect}` to be a Brazilian CNPJ document number but it isn't.\n" \
             "A CNPJ has the following format AA.AAA.AAA/AAAA-99 where X are numbers from 0 to 9.\n"
           )
       end
@@ -28,7 +28,7 @@ RSpec.describe 'CNPJ Matcher' do
         cnpj_example = 'Á4.710.049\4091-45'
         expect { expect(cnpj_example).to be_a_formatted_cnpj }
           .to fail_with(
-            "Was expected `#{cnpj_example.inspect}` to be a Brazilian CNPJ document number but it isn't.\n"\
+            "Was expected `#{cnpj_example.inspect}` to be a Brazilian CNPJ document number but it isn't.\n" \
             "A CNPJ has the following format AA.AAA.AAA/AAAA-99 where X are numbers from 0 to 9.\n"
           )
       end
@@ -47,8 +47,8 @@ RSpec.describe 'CNPJ Matcher' do
         cnpj_example = 'A16596251168889'
         expect { expect(cnpj_example).to a_raw_cnpj }
           .to fail_with(
-            "Was expected `#{cnpj_example.inspect}` to be a raw Brazilian cnpj document number but it isn't.\n"\
-            "A raw CNPJ has the following format AAAAAAAAAAAAAA where X are numbers from 0 to 9.\n"\
+            "Was expected `#{cnpj_example.inspect}` to be a raw Brazilian cnpj document number but it isn't.\n" \
+            "A raw CNPJ has the following format AAAAAAAAAAAAAA where X are numbers from 0 to 9.\n"
           )
       end
     end
@@ -66,8 +66,8 @@ RSpec.describe 'CNPJ Matcher' do
         cnpj_example = 'A16596251168889'
         expect { expect(cnpj_example).to be_a_raw_cnpj }
           .to fail_with(
-            "Was expected `#{cnpj_example.inspect}` to be a raw Brazilian cnpj document number but it isn't.\n"\
-            "A raw CNPJ has the following format AAAAAAAAAAAAAA where X are numbers from 0 to 9.\n"\
+            "Was expected `#{cnpj_example.inspect}` to be a raw Brazilian cnpj document number but it isn't.\n" \
+            "A raw CNPJ has the following format AAAAAAAAAAAAAA where X are numbers from 0 to 9.\n"
           )
       end
     end
