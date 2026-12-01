@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [1.1.1](https://github.com/bvicenzo/bra_documents/compare/v1.1.0...v1.1.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* reject formatted CPFs with all digits equal ([#38](https://github.com/bvicenzo/bra_documents/issues/38)) ([400c1c7](https://github.com/bvicenzo/bra_documents/commit/400c1c77d0a40d300e6e8d8eb0bbd08fe9127036)), closes [#36](https://github.com/bvicenzo/bra_documents/issues/36)
+
 ## [1.1.0] - 2026-01-14
 
 ### Added
