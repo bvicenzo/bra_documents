@@ -5,7 +5,7 @@ module BraDocuments
     FORMATS = {
       cpf: {
         raw: /\A(?!([0-9])\1{10})\d{11}\z/,
-        formatted: /\A(?!([0-9])(?:[.-]?\1){10}[.-]?\d{2})(\d{3}\.){2}\d{3}-\d{2}\z/
+        formatted: /\A(?!([0-9])(?:[.-]?\1){10}\z)(\d{3}\.){2}\d{3}-\d{2}\z/
       },
       cnpj: {
         raw: /\A(?!([A-Z0-9])\1{11}\d{2})[A-Z0-9]{12}\d{2}\z/i,
@@ -35,7 +35,7 @@ module BraDocuments
       #   BraDocuments::Matcher.match?('12345678888', kind: :cpf, mode: :raw)
       #   # => true
       #
-      #   BraDocuments::Matcher.match?('11111111111', kind: :cpf, mode: :formatted)
+      #   BraDocuments::Matcher.match?('111.111.111-11', kind: :cpf, mode: :formatted)
       #   # => false
       #
       #   BraDocuments::Matcher.match?('11111111111111', kind: :cnpj, mode: :raw)
