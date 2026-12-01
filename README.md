@@ -13,7 +13,7 @@ If you already have a CPF or CNPJ only their numbers, you can also put the mask 
 Add this line to your application's Gemfile:
 
 ```ruby
-gem 'bra_documents'
+gem 'bra_documents', '~> 1.1'
 ```
 
 And then execute:
@@ -228,11 +228,17 @@ end
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
 
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and tags, and push the `.gem` file to [rubygems.org](https://rubygems.org).
+To install this gem onto your local machine, run `bundle exec rake install`.
+
+Releases are automated: the version, the `CHANGELOG.md`, the git tag and the push
+to [rubygems.org](https://rubygems.org) are all derived from
+[Conventional Commits](https://www.conventionalcommits.org/) by release-please.
+There is no version to edit and no release command to run by hand — see
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/[USERNAME]/bra_documents.
+Bug reports and pull requests are welcome on GitHub at https://github.com/bvicenzo/bra_documents. Read [CONTRIBUTING.md](CONTRIBUTING.md) first — it covers the commit conventions the release automation depends on.
 
 
 ## License

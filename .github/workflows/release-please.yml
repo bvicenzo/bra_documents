@@ -1,0 +1,100 @@
+name: release-please
+
+on:
+  push:
+    branches:
+      - master
+
+  # The runbook in CONTRIBUTING.md tells you to close the release PR and delete
+  # its branch when it needs rebuilding. Without this, recreating it would mean
+  # waiting for the next push to master — or faking one.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Persist the release token so the fill-step `git push` below runs as a
+          # real user — a push made with GITHUB_TOKEN would not re-trigger CI.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+
+      - id: release
+        uses: googleapis/release-please-action@v5
+        with:
+          # A user token (not GITHUB_TOKEN) so the release PR is opened by a real
+          # user and its CI runs without the `action_required` approval gate.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+      # The README install snippet pins `'~> X.Y'`. release-please's generic
+      # updater only rewrites full `X.Y.Z` versions, so this step keeps the
+      # snippet on the major.minor being released. release-please recreates the
+      # branch on every run, so this step is idempotent and re-applies each time.
+      - name: Pin the README install snippet on the release PR
+        if: ${{ steps.release.outputs.pr }}
+        env:
+          RELEASE_PR: ${{ steps.release.outputs.pr }}
+        run: |
+          set -euo pipefail
+          branch="$(printf '%s' "$RELEASE_PR" | jq -r '.headBranchName')"
+          if [ -z "$branch" ] || [ "$branch" = "null" ]; then
+            echo "No release PR branch; nothing to do."
+            exit 0
+          fi
+          git fetch origin "$branch"
+          git checkout -B "$branch" "origin/$branch"
+          .github/scripts/pin-readme-version.sh
+          if git diff --quiet; then
+            echo "README install snippet already pinned."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "chore: pin the README install snippet to the released version"
+            git push origin "$branch"
+          fi
+
+      # release-please links every `(#N)` of the release notes to `/issues/N`, pull requests included, and
+      # GitHub's in-app navigation fails on those links ("Unable to load page"). Point the pull request
+      # numbers at `/pull/N`, in the CHANGELOG and in the release PR body: the GitHub Release notes are
+      # parsed from that body when the release PR is merged. release-please rewrites both on every run, so
+      # this step re-applies the links each time.
+      - name: Link pull requests in the release notes
+        if: ${{ steps.release.outputs.pr }}
+        env:
+          RELEASE_PR: ${{ steps.release.outputs.pr }}
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          branch="$(printf '%s' "$RELEASE_PR" | jq -r '.headBranchName')"
+          number="$(printf '%s' "$RELEASE_PR" | jq -r '.number')"
+          if [ -z "$branch" ] || [ "$branch" = "null" ]; then
+            echo "No release PR branch; nothing to do."
+            exit 0
+          fi
+          git fetch origin "$branch"
+          git checkout -B "$branch" "origin/$branch"
+          .github/scripts/link-pull-requests.sh "$GITHUB_REPOSITORY" CHANGELOG.md
+          if git diff --quiet; then
+            echo "CHANGELOG already links pull requests."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "chore: link pull requests in the CHANGELOG"
+            git push origin "$branch"
+          fi
+          body="$RUNNER_TEMP/release-pr-body.md"
+          gh pr view "$number" --json body --jq .body > "$body"
+          cp "$body" "$body.orig"
+          .github/scripts/link-pull-requests.sh "$GITHUB_REPOSITORY" "$body"
+          if cmp -s "$body" "$body.orig"; then
+            echo "Release PR body already links pull requests."
+          else
+            gh pr edit "$number" --body-file "$body"
+          fi
