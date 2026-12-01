@@ -58,7 +58,7 @@ RSpec.describe BraDocuments::Matcher do
               end
 
               context 'but all its digits are the same' do
-                it 'does not match', pending: 'repeated digits are accepted (bvicenzo/bra_documents#36)' do
+                it 'does not match' do
                   expect(described_class.match?('111.111.111-11', kind: :cpf, mode: :formatted)).to be(false)
                 end
               end
@@ -80,6 +80,18 @@ RSpec.describe BraDocuments::Matcher do
               context 'but the number is a malformed formatted CPF' do
                 it 'does not match' do
                   expect(described_class.match?('123.456.700-889', kind: :cpf, mode: :any)).to be(false)
+                end
+              end
+
+              context 'but the number is a raw CPF with all its digits the same' do
+                it 'does not match' do
+                  expect(described_class.match?('11111111111', kind: :cpf, mode: :any)).to be(false)
+                end
+              end
+
+              context 'but the number is a formatted CPF with all its digits the same' do
+                it 'does not match' do
+                  expect(described_class.match?('111.111.111-11', kind: :cpf, mode: :any)).to be(false)
                 end
               end
 
@@ -188,6 +200,18 @@ RSpec.describe BraDocuments::Matcher do
               context 'but the number is a malformed formatted CNPJ' do
                 it 'does not match' do
                   expect(described_class.match?('98.940.209/0001-301', kind: :cnpj, mode: :any)).to be(false)
+                end
+              end
+
+              context 'but the number is a raw CNPJ with all its characters the same' do
+                it 'does not match' do
+                  expect(described_class.match?('11111111111111', kind: :cnpj, mode: :any)).to be(false)
+                end
+              end
+
+              context 'but the number is a formatted CNPJ with all its characters the same' do
+                it 'does not match' do
+                  expect(described_class.match?('11.111.111/1111-11', kind: :cnpj, mode: :any)).to be(false)
                 end
               end
 
