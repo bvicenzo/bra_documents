@@ -2,10 +2,13 @@
 
 module BraDocuments
   class Formatter
-    RAW_TRANSFORM_PATTERNS = { cpf: /[^[:digit:]]/, cnpj: /[^[:alnum:]]/ }.freeze
+    RAW_TRANSFORM_PATTERNS = { cpf: /[^0-9]/, cnpj: /[^A-Za-z0-9]/ }.freeze
     FORMATS = {
       cpf: { pattern: /\A(\d{3})(\d{3})(\d{3})(\d{2})\z/, mask: '%s.%s.%s-%s' },
-      cnpj: { pattern: /\A([A-Z0-9]{2})([A-Z0-9]{3})([A-Z0-9]{3})([A-Z0-9]{4})(\d{2})\z/i, mask: '%s.%s.%s/%s-%s' }
+      cnpj: {
+        pattern: /\A([A-Za-z0-9]{2})([A-Za-z0-9]{3})([A-Za-z0-9]{3})([A-Za-z0-9]{4})(\d{2})\z/,
+        mask: '%s.%s.%s/%s-%s'
+      }
     }.freeze
 
     class << self
