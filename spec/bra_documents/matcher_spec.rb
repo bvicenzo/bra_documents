@@ -123,6 +123,12 @@ RSpec.describe BraDocuments::Matcher do
                 end
               end
 
+              context 'but all its characters are the same letter in mixed case' do
+                it 'does not match' do
+                  expect(described_class.match?('aAAAAAAAAAAA00', kind: :cnpj, mode: :raw)).to be(false)
+                end
+              end
+
               context 'but its check digits have a letter' do
                 it 'does not match' do
                   expect(described_class.match?('2808240500013B', kind: :cnpj, mode: :raw)).to be(false)
@@ -132,6 +138,12 @@ RSpec.describe BraDocuments::Matcher do
               context 'but it has an accented letter' do
                 it 'does not match' do
                   expect(described_class.match?('Á8082405000135', kind: :cnpj, mode: :raw)).to be(false)
+                end
+              end
+
+              context 'but it has a Unicode letter that case-folds to ASCII' do
+                it 'does not match' do
+                  expect(described_class.match?("\u212A808c405000135", kind: :cnpj, mode: :raw)).to be(false)
                 end
               end
 
@@ -163,6 +175,12 @@ RSpec.describe BraDocuments::Matcher do
                 end
               end
 
+              context 'but all its characters are the same letter in mixed case' do
+                it 'does not match' do
+                  expect(described_class.match?('aA.AAA.AAA/AAAA-00', kind: :cnpj, mode: :formatted)).to be(false)
+                end
+              end
+
               context 'but its check digits have a letter' do
                 it 'does not match' do
                   expect(described_class.match?('60.823.604/0001-6B', kind: :cnpj, mode: :formatted)).to be(false)
@@ -172,6 +190,12 @@ RSpec.describe BraDocuments::Matcher do
               context 'but it has an accented letter' do
                 it 'does not match' do
                   expect(described_class.match?('Á0.823.604/0001-60', kind: :cnpj, mode: :formatted)).to be(false)
+                end
+              end
+
+              context 'but it has a Unicode letter that case-folds to ASCII' do
+                it 'does not match' do
+                  expect(described_class.match?("\u212A0.823.c04/0001-60", kind: :cnpj, mode: :formatted)).to be(false)
                 end
               end
 
@@ -212,6 +236,30 @@ RSpec.describe BraDocuments::Matcher do
               context 'but the number is a formatted CNPJ with all its characters the same' do
                 it 'does not match' do
                   expect(described_class.match?('11.111.111/1111-11', kind: :cnpj, mode: :any)).to be(false)
+                end
+              end
+
+              context 'but the number is a raw CNPJ with all its characters the same letter in mixed case' do
+                it 'does not match' do
+                  expect(described_class.match?('aAAAAAAAAAAA00', kind: :cnpj, mode: :any)).to be(false)
+                end
+              end
+
+              context 'but the number is a formatted CNPJ with all its characters the same letter in mixed case' do
+                it 'does not match' do
+                  expect(described_class.match?('aA.AAA.AAA/AAAA-00', kind: :cnpj, mode: :any)).to be(false)
+                end
+              end
+
+              context 'but the number is a raw CNPJ with a Unicode letter that case-folds to ASCII' do
+                it 'does not match' do
+                  expect(described_class.match?("\u212A6864894000151", kind: :cnpj, mode: :any)).to be(false)
+                end
+              end
+
+              context 'but the number is a formatted CNPJ with a Unicode letter that case-folds to ASCII' do
+                it 'does not match' do
+                  expect(described_class.match?("\u212A8.940.209/0001-30", kind: :cnpj, mode: :any)).to be(false)
                 end
               end
 

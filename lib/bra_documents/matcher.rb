@@ -8,21 +8,21 @@ module BraDocuments
         formatted: /\A(?!([0-9])(?:[.-]?\1){10}\z)(\d{3}\.){2}\d{3}-\d{2}\z/
       },
       cnpj: {
-        raw: /\A(?!([A-Z0-9])\1{11}\d{2})[A-Z0-9]{12}\d{2}\z/i,
+        raw: /\A(?!([A-Za-z0-9])(?i:\1){11}\d{2})[A-Za-z0-9]{12}\d{2}\z/,
         formatted: %r{
           \A
-          (?! # disallow all characters being the same
-            ([A-Z0-9])
-            (?: [.\-/]? \1 ){11}
+          (?! # disallow all characters being the same, ignoring case
+            ([A-Za-z0-9])
+            (?: [.\-/]? (?i:\1) ){11}
             [.\-/]? \d{2}
           )
-          [A-Z0-9]{2} \.
-          [A-Z0-9]{3} \.
-          [A-Z0-9]{3} /
-          [A-Z0-9]{4} -
+          [A-Za-z0-9]{2} \.
+          [A-Za-z0-9]{3} \.
+          [A-Za-z0-9]{3} /
+          [A-Za-z0-9]{4} -
           \d{2}
           \z
-        }ix
+        }x
       }
     }.freeze
 
