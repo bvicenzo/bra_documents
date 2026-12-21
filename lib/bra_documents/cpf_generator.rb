@@ -6,6 +6,8 @@
 module BraDocuments
   class CPFGenerator < NationalRegisterBase
     PERSON_NUMBER_SIZE = 9
+    PERSON_NUMBER = NumberPart.new(description: 'Person', size: PERSON_NUMBER_SIZE, kind: :cpf)
+    private_constant :PERSON_NUMBER
 
     class << self
       # Generates a random CPF document number or add verifying digits to one if it's given.
@@ -23,7 +25,7 @@ module BraDocuments
       #   BraDocuments::CPFGenerator.generate(person_number: '123123123', formatted: true)
       #   # => "123.123.123-87"
       def generate(person_number: nil, formatted: false)
-        numbers = number_for('Person', PERSON_NUMBER_SIZE, person_number, kind: :cpf)
+        numbers = PERSON_NUMBER.resolve(person_number)
         full_number = complete!(numbers)
 
         formatted ? Formatter.format(full_number, as: :cpf) : full_number
@@ -50,10 +52,6 @@ module BraDocuments
       end
 
       private
-
-      def number_with(size)
-        Array.new(size) { rand(10) }
-      end
 
       def verification_digit_multiplicators_for(numbers)
         (2..numbers.size.next).to_a.reverse
