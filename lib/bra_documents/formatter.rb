@@ -9,39 +9,47 @@ module BraDocuments
     }.freeze
 
     class << self
-      # Formats a only numbers CPF or CNPJ in their own mask
+      # Formats a raw CPF or CNPJ with its own mask.
       #
       # BraDocuments::Formatter.format('86027265892', as: :cpf) # => "860.272.658-92"
       # BraDocuments::Formatter.format('53855973879456', as: :cnpj) # => "53.855.973/8794-56"
+      #
+      # Raises ArgumentError when the number is not a String, the format is unknown
+      # or the number does not fit the raw mask of the format.
       def format(number, as:)
-        raise ArgumentError, "\"#{number.inspect}\" must be a String." unless number.is_a?(String)
-        unless known_format?(as)
-          raise ArgumentError, "Format \"#{as}\" is not know. Known formats: #{known_formats.join(', ')}."
-        end
+        ensure_string!(number)
+        ensure_known!('Format', as, FORMATS)
 
         format_data = FORMATS[as]
+        match = format_data[:pattern].match(number)
+        raise ArgumentError, "#{number.inspect} is not a raw #{as.upcase}." unless match
 
-        Kernel.format(format_data[:mask], *format_data[:pattern].match(number).captures).upcase
+        Kernel.format(format_data[:mask], *match.captures).upcase
       end
 
-      # Formats removing all not number caracters from string.
+      # Removes the mask characters from a CPF (keeping digits) or a CNPJ (keeping letters and digits).
       #
-      # BraDocuments::Formatter.raw('860.272.658-9') # => "286027265892"
-      # BraDocuments::Formatter.format('53.855.973/8794-56') # => "53855973879456"
+      # BraDocuments::Formatter.raw('860.272.658-92') # => "86027265892"
+      # BraDocuments::Formatter.raw('53.855.973/8794-56', kind: :cnpj) # => "53855973879456"
+      #
+      # Raises ArgumentError when the number is not a String or the kind is unknown.
       def raw(number, kind: :cpf)
-        raise ArgumentError, "\"#{number.inspect}\" must be a String." unless number.is_a?(String)
+        ensure_string!(number)
+        ensure_known!('Kind', kind, RAW_TRANSFORM_PATTERNS)
 
         number.gsub(RAW_TRANSFORM_PATTERNS[kind], '')
       end
 
       private
 
-      def known_formats
-        @known_formats ||= FORMATS.keys
+      def ensure_string!(number)
+        raise ArgumentError, "\"#{number.inspect}\" must be a String." unless number.is_a?(String)
       end
 
-      def known_format?(format)
-        known_formats.include?(format)
+      def ensure_known!(label, value, known)
+        return if known.has_key?(value)
+
+        raise ArgumentError, "#{label} \"#{value}\" is not known. Known #{label.downcase}s: #{known.keys.join(', ')}."
       end
     end
   end
