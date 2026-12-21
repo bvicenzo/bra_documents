@@ -9,9 +9,9 @@ This project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html
 
 ### Bug Fixes
 
-* accept only ASCII letters and digits in CNPJ patterns ([#45](https://github.com/bvicenzo/bra_documents/issues/45)) ([8e9f5a3](https://github.com/bvicenzo/bra_documents/commit/8e9f5a3a7ff9557243bdca72bf2a961c8cbaeede))
-* raise ArgumentError for invalid Formatter input ([#44](https://github.com/bvicenzo/bra_documents/issues/44)) ([791b444](https://github.com/bvicenzo/bra_documents/commit/791b4441c5cd62d3ada96858c61a688846f24e2b)), refs [#41](https://github.com/bvicenzo/bra_documents/issues/41)
-* reject a generator number with no valid character ([#47](https://github.com/bvicenzo/bra_documents/issues/47)) ([65ca26a](https://github.com/bvicenzo/bra_documents/commit/65ca26a17ee8923f0700a11f350cfa54bb498159)), refs [#40](https://github.com/bvicenzo/bra_documents/issues/40)
+* accept only ASCII letters and digits in CNPJ patterns ([#45](https://github.com/bvicenzo/bra_documents/pull/45)) ([8e9f5a3](https://github.com/bvicenzo/bra_documents/commit/8e9f5a3a7ff9557243bdca72bf2a961c8cbaeede))
+* raise ArgumentError for invalid Formatter input ([#44](https://github.com/bvicenzo/bra_documents/pull/44)) ([791b444](https://github.com/bvicenzo/bra_documents/commit/791b4441c5cd62d3ada96858c61a688846f24e2b)), refs [#41](https://github.com/bvicenzo/bra_documents/issues/41)
+* reject a generator number with no valid character ([#47](https://github.com/bvicenzo/bra_documents/pull/47)) ([65ca26a](https://github.com/bvicenzo/bra_documents/commit/65ca26a17ee8923f0700a11f350cfa54bb498159)), refs [#40](https://github.com/bvicenzo/bra_documents/issues/40)
 
 ## [1.1.1](https://github.com/bvicenzo/bra_documents/compare/v1.1.0...v1.1.1) (2026-12-01)
 
