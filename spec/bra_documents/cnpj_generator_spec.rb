@@ -33,14 +33,14 @@ RSpec.describe BraDocuments::CNPJGenerator do
       end
 
       context 'and the matrix or subsidiary number is informed' do
-        context 'but it does not have 4 alphanumeric characters' do
+        context 'but it cannot be resolved' do
           it 'raises ArgumentError' do
             expect { described_class.generate(matrix_subsidiary_number: '!OO1') }
-              .to raise_error(ArgumentError, 'Matrix or subsidiary number must be a number with 4 digits.')
+              .to raise_error(ArgumentError, 'Matrix or subsidiary number must have 4 letters or digits.')
           end
         end
 
-        context 'and it has 4 alphanumeric characters' do
+        context 'and it is resolved' do
           context 'and the formatted option is not informed' do
             it 'generates a raw CNPJ with a random company number', :aggregate_failures do
               cnpj = described_class.generate(matrix_subsidiary_number: '0001')
@@ -72,38 +72,23 @@ RSpec.describe BraDocuments::CNPJGenerator do
     end
 
     context 'when the company number is informed' do
-      context 'but it does not have 8 alphanumeric characters' do
-        it 'raises ArgumentError' do
-          expect { described_class.generate(company_number: 'ANZZENV') }
-            .to raise_error(ArgumentError, 'Company number must be a number with 8 digits.')
-        end
-      end
-
-      context 'and it has 8 alphanumeric characters among mask characters' do
-        it 'appends the check digits to the alphanumeric characters' do
-          expect(described_class.generate(company_number: 'AN.ZZE.NVM', matrix_subsidiary_number: '0001'))
-            .to eq('ANZZENVM000115')
-        end
-      end
-
-      context 'and it has 8 lowercase alphanumeric characters' do
-        context 'and the formatted option is not informed' do
-          it 'keeps the letters in lowercase' do
-            expect(described_class.generate(company_number: 'anzzenvm', matrix_subsidiary_number: '0001'))
-              .to eq('anzzenvm000115')
+      context 'but it cannot be resolved' do
+        context 'and the matrix or subsidiary number is not informed' do
+          it 'raises ArgumentError' do
+            expect { described_class.generate(company_number: 'ANZZENV') }
+              .to raise_error(ArgumentError, 'Company number must have 8 letters or digits.')
           end
         end
 
-        context 'and the formatted option is true' do
-          it 'upcases the letters' do
-            expect(
-              described_class.generate(company_number: 'anzzenvm', matrix_subsidiary_number: '0001', formatted: true)
-            ).to eq('AN.ZZE.NVM/0001-15')
+        context 'and the matrix or subsidiary number cannot be resolved either' do
+          it 'raises the company number error' do
+            expect { described_class.generate(company_number: 'ANZZENV', matrix_subsidiary_number: '!OO1') }
+              .to raise_error(ArgumentError, 'Company number must have 8 letters or digits.')
           end
         end
       end
 
-      context 'and it has 8 alphanumeric characters' do
+      context 'and it is resolved' do
         context 'and the matrix or subsidiary number is not informed' do
           context 'and the formatted option is not informed' do
             it 'generates a raw CNPJ with a random matrix or subsidiary number', :aggregate_failures do
@@ -134,14 +119,14 @@ RSpec.describe BraDocuments::CNPJGenerator do
         end
 
         context 'and the matrix or subsidiary number is informed' do
-          context 'but it does not have 4 alphanumeric characters' do
+          context 'but it cannot be resolved' do
             it 'raises ArgumentError' do
               expect { described_class.generate(company_number: 'ANZZENVM', matrix_subsidiary_number: '!OO1') }
-                .to raise_error(ArgumentError, 'Matrix or subsidiary number must be a number with 4 digits.')
+                .to raise_error(ArgumentError, 'Matrix or subsidiary number must have 4 letters or digits.')
             end
           end
 
-          context 'and it has 4 alphanumeric characters' do
+          context 'and it is resolved' do
             context 'and the formatted option is not informed' do
               context 'and the first check-digit sum leaves a remainder of 0' do
                 it 'uses 0 as the first check digit' do

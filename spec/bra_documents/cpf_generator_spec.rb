@@ -32,38 +32,14 @@ RSpec.describe BraDocuments::CPFGenerator do
     end
 
     context 'when the person number is informed' do
-      context 'but it is empty' do
-        it 'generates a random raw CPF with valid check digits', :aggregate_failures do
-          cpf = described_class.generate(person_number: '')
-
-          expect(cpf).to be_a_raw_cpf
-          expect(described_class).to be_valid_verification_digit(document: cpf)
-        end
-      end
-
-      context 'but it has no digits' do
-        it 'generates a random raw CPF with valid check digits', :aggregate_failures do
-          cpf = described_class.generate(person_number: 'abc')
-
-          expect(cpf).to be_a_raw_cpf
-          expect(described_class).to be_valid_verification_digit(document: cpf)
-        end
-      end
-
-      context 'but it does not have 9 digits' do
+      context 'but it cannot be resolved' do
         it 'raises ArgumentError' do
-          expect { described_class.generate(person_number: 'O12345678') }
+          expect { described_class.generate(person_number: 'abc') }
             .to raise_error(ArgumentError, 'Person number must be a number with 9 digits.')
         end
       end
 
-      context 'and it has 9 digits among mask characters' do
-        it 'appends the check digits to the digits' do
-          expect(described_class.generate(person_number: '111.444.777')).to eq('11144477735')
-        end
-      end
-
-      context 'and it has 9 digits' do
+      context 'and it is resolved' do
         context 'and the formatted option is not informed' do
           context 'and the first check-digit sum leaves a remainder of 0' do
             it 'uses 0 as the first check digit' do

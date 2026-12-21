@@ -49,15 +49,15 @@ module BraDocuments
         formatted ? Formatter.format(full_number, as: :cnpj) : full_number
       end
 
-      # Returns if a CPF has a valid verification digit.
+      # Returns if a CNPJ has a valid verification digit.
       #
-      #   BraDocuments::CPFGenerator.valid_verification_digit?(document: '11.111.111/1111-11')
+      #   BraDocuments::CNPJGenerator.valid_verification_digit?(document: '11.111.111/1111-11')
       #   # => false
       #
-      #   BraDocuments::CPFGenerator.valid_verification_digit?(document: '20.163.606/0001-55')
+      #   BraDocuments::CNPJGenerator.valid_verification_digit?(document: '20.163.606/0001-55')
       #   # => true
       #
-      #   BraDocuments::CPFGenerator.valid_verification_digit?(document: '29432530000190')
+      #   BraDocuments::CNPJGenerator.valid_verification_digit?(document: '29432530000190')
       #   # => true
       def valid_verification_digit?(document:)
         raw_document = Formatter.raw(document, kind: :cnpj)
