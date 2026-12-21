@@ -8,6 +8,13 @@ module BraDocuments
     COMPANY_NUMBER_SIZE = 8
     MATRIX_SUBSIDIARY_SIZE = 4
     ALPHANUM_UPPER = [*'A'..'Z', *'0'..'9'].freeze
+    COMPANY_NUMBER = NumberPart.new(description: 'Company', size: COMPANY_NUMBER_SIZE, kind: :cnpj)
+    MATRIX_SUBSIDIARY_NUMBER = NumberPart.new(
+      description: 'Matrix or subsidiary',
+      size: MATRIX_SUBSIDIARY_SIZE,
+      kind: :cnpj
+    )
+    private_constant :COMPANY_NUMBER, :MATRIX_SUBSIDIARY_NUMBER
 
     class << self
       # Generates a random CNPJ document number or add verifying digits to one if it's given.
@@ -35,29 +42,22 @@ module BraDocuments
       #    )
       #  # => "53.855.973/0001-79"
       def generate(company_number: nil, matrix_subsidiary_number: nil, formatted: false)
-        company_number = number_for('Company', COMPANY_NUMBER_SIZE, company_number, kind: :cnpj)
-        matrix_subsidiary_number = number_for(
-          'Matrix or subsidiary',
-          MATRIX_SUBSIDIARY_SIZE,
-          matrix_subsidiary_number,
-          kind: :cnpj
-        )
-        numbers = company_number + matrix_subsidiary_number
+        numbers = COMPANY_NUMBER.resolve(company_number) + MATRIX_SUBSIDIARY_NUMBER.resolve(matrix_subsidiary_number)
 
         full_number = complete!(numbers)
 
         formatted ? Formatter.format(full_number, as: :cnpj) : full_number
       end
 
-      # Returns if a CPF has a valid verification digit.
+      # Returns if a CNPJ has a valid verification digit.
       #
-      #   BraDocuments::CPFGenerator.valid_verification_digit?(document: '11.111.111/1111-11')
+      #   BraDocuments::CNPJGenerator.valid_verification_digit?(document: '11.111.111/1111-11')
       #   # => false
       #
-      #   BraDocuments::CPFGenerator.valid_verification_digit?(document: '20.163.606/0001-55')
+      #   BraDocuments::CNPJGenerator.valid_verification_digit?(document: '20.163.606/0001-55')
       #   # => true
       #
-      #   BraDocuments::CPFGenerator.valid_verification_digit?(document: '29432530000190')
+      #   BraDocuments::CNPJGenerator.valid_verification_digit?(document: '29432530000190')
       #   # => true
       def valid_verification_digit?(document:)
         raw_document = Formatter.raw(document, kind: :cnpj)
@@ -73,10 +73,6 @@ module BraDocuments
       end
 
       private
-
-      def number_with(size)
-        Array.new(size) { ALPHANUM_UPPER.sample }
-      end
 
       def verification_digit_multiplicators_for(numbers)
         (2..(numbers.size - 7)).to_a.reverse + (2..9).to_a.reverse

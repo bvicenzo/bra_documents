@@ -13,19 +13,6 @@ module BraDocuments
         numbers.join
       end
 
-      def number_for(number_description, number_size, given_value, kind:)
-        given_value = Formatter.raw(given_value.to_s, kind:)
-        if given_value.to_s.empty?
-          number_with(number_size)
-        else
-          unless given_value.size == number_size
-            raise ArgumentError, "#{number_description} number must be a number with #{number_size} digits."
-          end
-
-          given_value.chars
-        end
-      end
-
       def verification_digit_for(numbers)
         numbers_to_calculate = calculable_numbers_for(numbers:)
         verification_digit_multiplicators = verification_digit_multiplicators_for(numbers_to_calculate)
