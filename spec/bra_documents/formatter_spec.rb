@@ -101,10 +101,11 @@ RSpec.describe BraDocuments::Formatter do
               end
             end
 
-            # Today the case-insensitive CNPJ pattern accepts the Kelvin sign (U+212A) and the long s (U+017F),
-            # upcasing them to an ASCII K and S. Kept pending until the pattern is made ASCII-only.
             context 'and one of them is a Unicode letter that case-folds to ASCII' do
-              it 'raises ArgumentError'
+              it 'raises ArgumentError' do
+                expect { described_class.format("\u212A2345678901234", as: :cnpj) }
+                  .to raise_error(ArgumentError, "\"\u212A2345678901234\" is not a raw CNPJ.")
+              end
             end
           end
 
@@ -198,10 +199,10 @@ RSpec.describe BraDocuments::Formatter do
             end
           end
 
-          # Today [[:digit:]] also keeps non-ASCII digits such as the Arabic-Indic three (U+0663).
-          # Kept pending until the pattern is made ASCII-only.
           context 'and it has a non-ASCII digit' do
-            it 'removes the non-ASCII digit'
+            it 'removes the non-ASCII digit' do
+              expect(described_class.raw("1234567890\u06639")).to eq('12345678909')
+            end
           end
         end
       end
@@ -232,10 +233,10 @@ RSpec.describe BraDocuments::Formatter do
             end
           end
 
-          # Today [[:digit:]] also keeps non-ASCII digits such as the Arabic-Indic three (U+0663).
-          # Kept pending until the pattern is made ASCII-only.
           context 'and it has a non-ASCII digit' do
-            it 'removes the non-ASCII digit'
+            it 'removes the non-ASCII digit' do
+              expect(described_class.raw("1234567890\u06639", kind: :cpf)).to eq('12345678909')
+            end
           end
         end
       end
@@ -272,10 +273,10 @@ RSpec.describe BraDocuments::Formatter do
             end
           end
 
-          # Today [[:alnum:]] also keeps non-ASCII letters such as É and the Kelvin sign (U+212A).
-          # Kept pending until the pattern is made ASCII-only.
           context 'and it has a non-ASCII letter' do
-            it 'removes the non-ASCII letter'
+            it 'removes the non-ASCII letter' do
+              expect(described_class.raw("AB12CD3400\u00C9179", kind: :cnpj)).to eq('AB12CD3400179')
+            end
           end
         end
       end
